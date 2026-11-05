@@ -62,6 +62,14 @@
     sync();
   }
 
+  function pauseAll() {
+    toasts.forEach(function (state) { if (state.timer) state.timer.pause(); });
+  }
+
+  function resumeAll() {
+    toasts.forEach(function (state) { if (state.timer) state.timer.resume(); });
+  }
+
   // ---- 黑白手绘涂鸦图标（单色 currentColor，跟随文字色；纯离线、无依赖） ----
   // 故意让线条有点不规则、圆头收笔，做出手绘感。success 的对勾用 pathLength=1 + js-check 描边，便于"一笔画出来"。
   function doodle(inner, sw) {
