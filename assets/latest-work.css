@@ -41,6 +41,17 @@ html,body{overflow-x:clip}
 .latest-card .latest-cover-video{pointer-events:none;object-fit:contain}
 [aria-labelledby=safeworld-title] .latest-card{border:0}
 [aria-labelledby=safeworld-title] .latest-cover-video{object-fit:cover}
+.scene-gallery .scene-gallery-video{position:absolute;inset:0;opacity:0;transition:opacity 220ms cubic-bezier(.23,1,.32,1)}
+.scene-gallery .scene-gallery-video.is-showing{opacity:1}
+.scene-gallery-nav{position:absolute;top:50%;display:grid;place-items:center;width:48px;height:48px;transform:translateY(-50%);padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.scene-gallery-nav::before{content:'';position:absolute;inset:8px;border:1px solid #ffffff47;border-radius:50%;background:#15151555;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 10px #00000014;pointer-events:none;transition:background 140ms ease}
+.scene-gallery-nav.is-previous{left:16px}.scene-gallery-nav.is-next{right:16px}
+.scene-gallery-nav svg{position:relative;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.scene-gallery-nav:active{transform:translateY(-50%) scale(.94)}
+.scene-gallery-nav:focus-visible{outline:0}.scene-gallery-nav:focus-visible::before{outline:2px solid #fff;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.scene-gallery-nav:hover::before{background:#15151588}}
+@media(max-width:639px){.scene-gallery-nav{width:44px;height:44px}.scene-gallery-nav::before{inset:7px}.scene-gallery-nav svg{width:13px;height:13px}.scene-gallery-nav.is-previous{left:10px}.scene-gallery-nav.is-next{right:10px}}
+@media(prefers-reduced-motion:reduce){.scene-gallery .scene-gallery-video,.scene-gallery-nav,.scene-gallery-nav::before{transition:none}}
 button.latest-card{padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none}
 button.latest-card:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 [aria-labelledby=masii-title] .latest-card{background:#f0f0f0;border-color:#00000008}
@@ -114,3 +125,19 @@ html.latest-detail-open,html.latest-detail-open body{overflow:hidden}
 @media(max-width:639px){.latest-card-tags{right:9px;bottom:9px;max-width:calc(100% - 18px)}.latest-card-tags>span{font-size:10px;line-height:14px;padding:4px 8px}}
 .latest-card[data-presentation=native-iphone],.latest-detail-hero[data-presentation=native-iphone]{display:grid;place-items:center;background:#f0f0f0;container-type:size}
 .latest-card[data-presentation=native-iphone]>video,.latest-detail-hero[data-presentation=native-iphone]>video{width:auto;height:85%;max-width:90%;aspect-ratio:110/239;object-fit:contain;border:3px solid #202124;border-radius:4.5cqh;outline:1px solid #93969a;background:white;box-sizing:content-box;overflow:hidden}
+
+/* Apple device artwork with a bounded screen; the camera moves the whole device. */
+.apple-iphone{position:relative;aspect-ratio:1470/3000;flex-shrink:0;isolation:isolate}
+.apple-iphone-screen{position:absolute;left:5.1020408163%;top:2.2%;width:89.7959183673%;height:95.6%;overflow:hidden;border-radius:12% / 5.52%;background:#000;z-index:0}
+.apple-iphone-screen>img,.apple-iphone-screen>video{display:block;width:100%;height:100%;max-width:none;object-fit:contain;border:0;border-radius:0;outline:0;box-sizing:border-box;background:#fff;pointer-events:none}
+.apple-iphone>.apple-iphone-bezel{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:fill;pointer-events:none;z-index:1}
+.capture-overview{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:2.5%;padding-bottom:3%;background:#f0f0f0;container-type:size}
+.capture-overview-phone{flex:0 0 19.5%;min-width:0}
+.latest-detail-section.has-demo{max-width:none;display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);gap:48px;align-items:center;margin-top:64px}
+.latest-detail-demo-copy h3{font-size:24px;line-height:1.3;margin:0 0 16px;letter-spacing:-.035em}.latest-detail-demo-copy p{font-size:17px;line-height:1.7}
+.latest-detail-demo{margin:0;min-width:0}
+.capture-demo-stage{position:relative;isolation:isolate;width:100%;height:clamp(340px,68dvh,620px);overflow:hidden;border-radius:24px;background:#f0f0f0;container-type:size}
+.capture-demo-phone{position:absolute;top:7%;left:50%;height:86%;width:auto;max-width:none;transform:translateX(-50%) scale(1);transform-origin:50% 0;transition:transform 700ms cubic-bezier(.22,1,.36,1);will-change:transform}
+.capture-demo-stage[data-camera=upper] .capture-demo-phone{transform:translateX(-50%) scale(1.7)}
+@media(max-width:760px){.latest-detail-section.has-demo{grid-template-columns:1fr;gap:24px;margin-top:48px}.latest-detail-demo-copy h3{font-size:22px}.latest-detail-demo-copy p{font-size:16px}.capture-demo-stage{height:clamp(340px,65dvh,580px);border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.capture-demo-phone{transition:none}.capture-demo-phone{will-change:auto}}

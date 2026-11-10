@@ -7,16 +7,32 @@ window.PORTFOLIO_SHOWCASE = {
       "description": "Tools for capturing human motion and testing robots in realistic scenes.",
       "slides": [
         {
-          "type": "video",
+          "type": "overview",
           "featureGroup": "motion-capture",
-          "presentation": "native-iphone",
-          "aspectRatio": 1.3333333333333333,
-          "label": "Motion Capture",
-          "src": "/assets/safeworld/mocap/review.mp4?v=a38824ae8118",
-          "poster": "/assets/safeworld/mocap/review.jpg?v=7af596900bb2",
+          "presentation": "capture-overview",
+          "aspectRatio": 1.7777777777777777,
+          "label": "App Overview",
+          "screens": [
+            {
+              "src": "/assets/safeworld/mocap/facing.jpg?v=806387b9c099",
+              "alt": "The camera detects the person and automatically fits the guide to their body."
+            },
+            {
+              "src": "/assets/safeworld/mocap/trim.jpg?v=2925a009a4f5",
+              "alt": "Drag the timeline handles to keep only the useful part of a take."
+            },
+            {
+              "src": "/assets/safeworld/mocap/mesh.jpg?v=b112c0fda4df",
+              "alt": "Inspect the generated human motion in a three-dimensional preview."
+            },
+            {
+              "src": "/assets/safeworld/mocap/library.jpg?v=c61c7be4d665",
+              "alt": "Search motion names and select multiple captures to upload to the simulation platform."
+            }
+          ],
           "detail": {
-            "title": "From a phone video to a reusable movement.",
-            "description": "SafeWorld needs human movements for robot simulations. This iPhone app brings recording, review and export into one short flow.",
+            "title": "Capture human motion for simulation.",
+            "description": "Help our team create 3D character motion faster by turning real-world movements into animation. Check the mesh result against the original video for accuracy before bringing it into a simulation scene.",
             "facts": [
               {
                 "label": "Role",
@@ -32,171 +48,103 @@ window.PORTFOLIO_SHOWCASE = {
                 ]
               },
               {
-                "label": "Platform",
+                "label": "Tools",
                 "values": [
-                  "iPhone · SwiftUI"
+                  "Xcode",
+                  "SwiftUI"
                 ]
               },
               {
-                "label": "Status",
+                "label": "Focus",
                 "values": [
-                  "Working iOS prototype"
+                  "Motion Capture for Simulation"
                 ]
               }
             ],
-            "steps": [
-              "Record or import a clip",
-              "Review the take",
-              "Generate motion",
-              "Preview and export"
-            ],
             "sections": [
               {
-                "title": "Why this app exists",
-                "body": "A video shows what someone did. A simulation needs movement data it can reuse. The app gives the team one place to capture that video, check it and find the result."
+                "title": "Set the starting direction.",
+                "body": "Choose which way the person faces before recording. The saved direction matches the character’s facing arrow in the simulation platform, so the team knows the motion’s starting direction and spends less time adjusting and testing it.",
+                "demo": {
+                  "src": "/assets/safeworld/mocap/facing.mp4?v=c29d9df66321",
+                  "poster": "/assets/safeworld/mocap/facing.jpg?v=806387b9c099",
+                  "label": "Choose a starting direction that matches the simulation character"
+                }
               },
               {
-                "title": "Check the take before processing",
-                "body": "The review screen keeps the video, trim range, direction and name together. Users can remove unwanted seconds and confirm what they are sending."
+                "title": "Give everyone time to get ready.",
+                "body": "A short countdown gives the camera operator and performer time to get ready together.",
+                "demo": {
+                  "src": "/assets/safeworld/mocap/countdown.mp4?v=81e8e626ac9f",
+                  "poster": "/assets/safeworld/mocap/countdown.jpg?v=c46286e00de0",
+                  "label": "Choose a self-timer and record a movement"
+                }
               },
               {
-                "title": "One familiar capture flow",
-                "body": "A framing guide and self-timer help users record their whole body. Photo import also supports an existing clip. Both paths lead to the same review screen."
+                "title": "Process the useful part.",
+                "body": "Users drag the start and end of the timeline to remove setup, pauses and retries. Sending a shorter, useful clip means less video to process and a shorter wait for the mesh.",
+                "demo": {
+                  "src": "/assets/safeworld/mocap/trim.mp4?v=1627a6b5685d",
+                  "poster": "/assets/safeworld/mocap/trim.jpg?v=2925a009a4f5",
+                  "label": "Trim a take before generating its motion"
+                }
               },
               {
-                "title": "Built and tested",
-                "body": "The demos show the original SwiftUI app running in the iOS Simulator. A prepared clip and offline processing fixtures make the flow repeatable."
-              }
-            ]
-          }
-        },
-        {
-          "type": "video",
-          "featureGroup": "motion-capture",
-          "presentation": "native-iphone",
-          "aspectRatio": 1.3333333333333333,
-          "label": "Generate Motion",
-          "src": "/assets/safeworld/mocap/generate.mp4?v=0936a8ec6b73",
-          "poster": "/assets/safeworld/mocap/generating.jpg?v=d1ff7e93bc76",
-          "detail": {
-            "title": "Start processing. Keep the result in sight.",
-            "description": "Generate Motion sends the reviewed clip into the capture library, where the same item becomes ready to inspect.",
-            "steps": [
-              "Confirm the clip",
-              "Generate Motion",
-              "Watch processing",
-              "Open the finished item"
-            ],
-            "sections": [
-              {
-                "title": "The problem",
-                "body": "Processing takes time. A separate waiting screen makes it harder to see where the result will go."
+                "title": "Check the movement against the video.",
+                "body": "The source video and 3D mesh share the same preview area. Switching between them makes it easier to spot a missed movement, an incorrect direction or a pose that needs another take.",
+                "demo": {
+                  "src": "/assets/safeworld/mocap/comparison.mp4?v=4b60525f7b54",
+                  "poster": "/assets/safeworld/mocap/mesh.jpg?v=b112c0fda4df",
+                  "label": "Compare the original video with the generated mesh"
+                }
               },
               {
-                "title": "Keep the job in the library",
-                "body": "The new capture appears in the Tray as soon as processing starts. A blue light field and a short status label show that work is in progress. A brief check confirms completion. The thumbnail and name stay in place."
-              },
-              {
-                "title": "Make interruptions recoverable",
-                "body": "The app stores an accepted processing job and checks it again after a restart. A failed capture has a retry path."
-              },
-              {
-                "title": "Keep the collection easy to scan",
-                "body": "Day groups, search and Motion or Scene filters help users find a take without opening every file.",
-                "gallery": {
-                  "images": [
-                    {
-                      "src": "/assets/safeworld/mocap/review.jpg",
-                      "alt": "Check a take before generating its motion."
-                    },
-                    {
-                      "src": "/assets/safeworld/mocap/library.jpg",
-                      "alt": "The native capture library groups videos by day."
-                    }
-                  ],
-                  "caption": "Review the take, then find the same capture in the library."
+                "title": "Find motions and upload them together.",
+                "body": "Search “walk” to find matching motions, then select several and upload them to the simulation platform in one batch.",
+                "demo": {
+                  "src": "/assets/safeworld/mocap/library.mp4?v=b098ab866892",
+                  "poster": "/assets/safeworld/mocap/library.jpg?v=c61c7be4d665",
+                  "label": "Search for walk, select three motions, and upload them together"
                 }
               }
             ]
           }
         },
         {
-          "type": "video",
-          "featureGroup": "motion-capture",
-          "presentation": "native-iphone",
-          "aspectRatio": 1.3333333333333333,
-          "label": "Preview & Export",
-          "src": "/assets/safeworld/mocap/inspect.mp4?v=34421ecb4d32",
-          "poster": "/assets/safeworld/mocap/preview.jpg?v=683ba2377cd7",
-          "detail": {
-            "title": "Check the movement before using it.",
-            "description": "Switch between the source video and the 3D preview, then find both files in the same detail sheet.",
-            "steps": [
-              "Open a capture",
-              "Play the original",
-              "Inspect the 3D motion",
-              "Find the source and motion files"
-            ],
-            "sections": [
-              {
-                "title": "A finished job still needs a check",
-                "body": "A success state cannot tell users whether the movement looks right. The original clip stays beside the generated preview so they can inspect both."
-              },
-              {
-                "title": "Keep playback controls familiar",
-                "body": "Play, scrub and half-second steps help users check a short moment. The same control pattern works across the video and 3D views."
-              },
-              {
-                "title": "Make the files easy to find",
-                "body": "The detail sheet lists the original video and the Biovision Hierarchy (BVH) motion file separately. Users can share either file through the iOS share sheet.",
-                "gallery": {
-                  "images": [
-                    {
-                      "src": "/assets/safeworld/mocap/preview.jpg",
-                      "alt": "A blue 3D figure plays the motion inside the native app."
-                    },
-                    {
-                      "src": "/assets/safeworld/mocap/files.jpg",
-                      "alt": "The detail sheet lists the source MP4 and generated BVH files."
-                    }
-                  ],
-                  "caption": "Inspect the movement, then choose the file needed for the next task."
-                }
-              },
-              {
-                "title": "Connect capture to simulation",
-                "body": "The app includes a publish path to the SafeWorld platform. These recordings use local sample data; they show the product flow without a live upload."
-              }
-            ]
-          }
-        },
-        {
-          "label": "Warehouse Pick & Convey",
-          "type": "video",
-          "src": "/assets/safeworld/pick-and-convey.mp4",
-          "poster": "/assets/safeworld/pick-and-convey-poster.jpg",
-          "aspectRatio": 1.7777777777777777
-        },
-        {
-          "label": "GM Warehouse",
-          "type": "video",
-          "src": "/assets/safeworld/gm-warehouse.mp4",
-          "poster": "/assets/safeworld/gm-warehouse-poster.jpg",
-          "aspectRatio": 1.7777777777777777
-        },
-        {
-          "label": "Home — Kitchen",
-          "type": "video",
-          "src": "/assets/safeworld/home-kitchen.mp4",
-          "poster": "/assets/safeworld/home-kitchen-poster.jpg",
-          "aspectRatio": 1.7777777777777777
-        },
-        {
-          "label": "Home — Living Room",
-          "type": "video",
-          "src": "/assets/safeworld/home-living.mp4",
-          "poster": "/assets/safeworld/home-living-poster.jpg",
-          "aspectRatio": 1.7777777777777777
+          "type": "video-gallery",
+          "featureGroup": "simulation-scenes",
+          "label": "Sim-ready Scenes",
+          "aspectRatio": 1.7777777777777777,
+          "videos": [
+            {
+              "label": "Warehouse Pick & Convey",
+              "type": "video",
+              "src": "/assets/safeworld/pick-and-convey.mp4",
+              "poster": "/assets/safeworld/pick-and-convey-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "GM Warehouse",
+              "type": "video",
+              "src": "/assets/safeworld/gm-warehouse.mp4",
+              "poster": "/assets/safeworld/gm-warehouse-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Home — Kitchen",
+              "type": "video",
+              "src": "/assets/safeworld/home-kitchen.mp4",
+              "poster": "/assets/safeworld/home-kitchen-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Home — Living Room",
+              "type": "video",
+              "src": "/assets/safeworld/home-living.mp4",
+              "poster": "/assets/safeworld/home-living-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            }
+          ]
         }
       ],
       "sequential": true
@@ -879,9 +827,9 @@ window.PORTFOLIO_SHOWCASE = {
       "presentation": "inset-web",
       "aspectRatio": 1.7777777777777777,
       "mediaAspectRatio": 1.6,
-      "image": "/assets/playground/taimer-poster.jpg?v=31630941f81e",
-      "video": "/assets/playground/taimer-loop.mp4?v=2834d787d466",
-      "poster": "/assets/playground/taimer-poster.jpg?v=31630941f81e",
+      "image": "/assets/playground/taimer-poster.jpg?v=618f04259b5f",
+      "video": "/assets/playground/taimer-loop.mp4?v=d33238e10c87",
+      "poster": "/assets/playground/taimer-poster.jpg?v=618f04259b5f",
       "href": "/taimer-app/#render",
       "embed": "/taimer-app/#render",
       "tags": [

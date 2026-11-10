@@ -149,7 +149,39 @@
   new MutationObserver(() => { playgroundCards.forEach((card, index) => { const image = card.querySelector('img'); if (image) image.src = playgroundImage(playgroundItems[index]); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('visibilitychange', syncPlaygroundPlayback);
   document.addEventListener('latest-detail-change', syncPlaygroundPlayback);
+  function createIPhone(media, className = '') {
+    const phone = document.createElement('div'); phone.className = `apple-iphone ${className}`;
+    const screen = document.createElement('div'); screen.className = 'apple-iphone-screen'; screen.append(media);
+    const bezel = document.createElement('img'); bezel.className = 'apple-iphone-bezel'; bezel.src = '/assets/devices/iphone-17-pro-max-silver.png'; bezel.alt = ''; bezel.draggable = false; bezel.setAttribute('aria-hidden', 'true');
+    phone.append(screen, bezel);
+    return phone;
+  }
+  function createCaptureDemo(demo, title) {
+    const figure = document.createElement('figure'); figure.className = 'latest-detail-demo';
+    const stage = document.createElement('div'); stage.className = 'capture-demo-stage'; stage.dataset.camera = 'full';
+    const video = createVideo({ src: demo.src, poster: demo.poster, label: demo.label || title });
+    stage.append(createIPhone(video, 'capture-demo-phone'));
+    function setCamera(mode) {
+      if (stage.dataset.camera === mode) return;
+      stage.dataset.camera = mode;
+    }
+    const name = demo.src.split('/').pop().split('.')[0];
+    const closeups = { facing: [], countdown: [], trim: [[11, 13.5]], comparison: [[1.5, 3.8]], library: [[1.1, 3.6]] }[name] || [];
+    video.addEventListener('timeupdate', () => {
+      setCamera(!reducedMotion.matches && closeups.some(([start, end]) => video.currentTime >= start && video.currentTime < end) ? 'upper' : 'full');
+    });
+    figure.append(stage);
+    return figure;
+  }
   function createOverview(slide, loading = 'eager') {
+    if (slide.presentation === 'capture-overview') {
+      const overview = document.createElement('div'); overview.className = 'capture-overview';
+      slide.screens.forEach(screen => {
+        const image = document.createElement('img'); image.src = screen.src; image.alt = screen.alt; image.loading = loading; image.draggable = false;
+        overview.append(createIPhone(image, 'capture-overview-phone'));
+      });
+      return overview;
+    }
     const overview = document.createElement('div'); overview.className = 'masii-overview';
     slide.screens.forEach(screen => {
       const phone = document.createElement('div'); phone.className = `masii-overview-phone masii-overview-${screen.position}`;
@@ -157,6 +189,63 @@
       phone.append(image); overview.append(phone);
     });
     return overview;
+  }
+  function createSceneGallery(slide, card) {
+    const scenes = slide.videos;
+    let selected = 0, instant = false;
+    card.classList.add('scene-gallery');
+    card.dataset.sceneIndex = '0';
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', 'SafeWorld sim-ready scenes');
+    const media = scenes.map((scene, index) => {
+      const video = createVideo(scene, true);
+      video.dataset.sceneIndex = String(index);
+      video.classList.add('scene-gallery-video');
+      video.classList.toggle('is-showing', index === 0);
+      video.setAttribute('aria-hidden', String(index !== 0));
+      card.append(video);
+      return video;
+    });
+    const status = document.createElement('span'); status.className = 'sr-only';
+    status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true'); card.append(status);
+    function reveal(index) {
+      if (index !== selected) return;
+      media.forEach((video, i) => {
+        video.style.transitionDuration = instant || reducedMotion.matches ? '0ms' : '';
+        video.classList.toggle('is-showing', i === index);
+        video.setAttribute('aria-hidden', String(i !== index));
+      });
+      card.removeAttribute('aria-busy');
+    }
+    function select(index, immediately = false) {
+      selected = (index + scenes.length) % scenes.length;
+      instant = immediately;
+      card.dataset.sceneIndex = String(selected);
+      status.textContent = `${scenes[selected].label}, ${selected + 1} of ${scenes.length}`;
+      card.setAttribute('aria-busy', 'true');
+      card.dispatchEvent(new Event('scene-change'));
+      // Keep the previous frame in place until the next video is ready.
+      if (media[selected].readyState >= 2 || reducedMotion.matches) reveal(selected);
+    }
+    media.forEach((video, index) => {
+      video.addEventListener('loadeddata', () => reveal(index));
+      video.addEventListener('playing', () => reveal(index));
+      video.addEventListener('error', () => reveal(index));
+    });
+    [-1, 1].forEach(direction => {
+      const button = document.createElement('button'); button.type = 'button';
+      button.className = `scene-gallery-nav ${direction < 0 ? 'is-previous' : 'is-next'}`;
+      button.setAttribute('aria-label', direction < 0 ? 'Previous 3D scene' : 'Next 3D scene');
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction < 0 ? 'M15 5 8 12 15 19' : 'M9 5 16 12 9 19'}"/></svg>`;
+      button.addEventListener('pointerdown', event => event.stopPropagation());
+      button.addEventListener('click', event => { event.stopPropagation(); select(selected + direction, event.detail === 0); });
+      card.append(button);
+    });
+    card.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault(); event.stopPropagation(); select(selected + (event.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    status.textContent = `${scenes[0].label}, 1 of ${scenes.length}`;
   }
   function createVideo(slide, isCover = false) {
     const video = document.createElement('video'); video.src = slide.src; video.controls = false; video.playsInline = true; video.preload = 'metadata'; video.muted = true; video.defaultMuted = true; video.loop = true; video.tabIndex = -1; video.disablePictureInPicture = true; video.disableRemotePlayback = true; video.setAttribute('aria-label', slide.label);
@@ -172,6 +261,18 @@
   const detailHandle = document.createElement('button'); detailHandle.type = 'button'; detailHandle.className = 'latest-detail-handle'; detailHandle.setAttribute('aria-label', 'Close interaction preview'); detailHandle.append(document.createElement('span'));
   const detailToolbar = document.createElement('div'); detailToolbar.className = 'latest-detail-toolbar'; detailToolbar.append(detailHandle, detailClose);
   detailDialog.append(detailToolbar, detailContent); document.body.append(detailDialog);
+  const detailDemoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { entry.target.dataset.demoVisible = entry.isIntersecting ? 'true' : 'false'; });
+    syncDetailDemos();
+  }, { root: detailDialog, threshold: 0.2 });
+  function syncDetailDemos() {
+    detailContent.querySelectorAll('.latest-detail-demo video').forEach(video => {
+      const play = detailDialog.open && video.dataset.demoVisible === 'true' && !document.hidden && !reducedMotion.matches;
+      if (play) video.play().catch(() => {}); else video.pause();
+    });
+  }
+  document.addEventListener('visibilitychange', syncDetailDemos);
+  reducedMotion.addEventListener('change', syncDetailDemos);
   let detailOpener = null;
   let detailCloseTimer = 0;
   function closeDetail() {
@@ -249,6 +350,12 @@
       block.append(heading);
       if (section.body) { const body = document.createElement('p'); body.textContent = section.body; block.append(body); }
       detailContent.append(block);
+      if (section.demo) {
+        block.classList.add('has-demo');
+        const copy = document.createElement('div'); copy.className = 'latest-detail-demo-copy';
+        copy.append(...block.childNodes); block.append(copy);
+        block.append(createCaptureDemo(section.demo, section.title));
+      }
       if (section.items?.length) {
         const list = document.createElement('ul'); list.className = 'latest-detail-list';
         section.items.forEach(text => { const item = document.createElement('li'); item.textContent = text; list.append(item); });
@@ -292,6 +399,7 @@
         block.append(gallery);
       }
     }
+    detailContent.querySelectorAll('.latest-detail-demo video').forEach(video => detailDemoObserver.observe(video));
     if (slide.detail.href) {
       const link = document.createElement('a'); link.className = 'latest-detail-link'; link.href = slide.detail.href; link.textContent = slide.detail.linkLabel || 'View case study'; detailContent.append(link);
     }
@@ -320,7 +428,8 @@
   });
   detailDialog.addEventListener('close', () => {
     clearTimeout(detailCloseTimer); detailDialog.classList.remove('is-closing');
-    detailContent.querySelector('video')?.pause();
+    detailDemoObserver.disconnect();
+    detailContent.querySelectorAll('video').forEach(video => video.pause());
     detailContent.querySelector('iframe')?.remove();
     document.documentElement.classList.remove('latest-detail-open');
     detailOpener?.focus({ preventScroll: true });
@@ -345,6 +454,8 @@
         card.append(createOverview(slide, index ? 'lazy' : 'eager'));
       } else if (slide.type === 'image' && slide.src) {
         const image = document.createElement('img'); image.src = slide.src; image.alt = slide.alt || slide.label; image.loading = index ? 'lazy' : 'eager'; image.draggable = false; card.append(image);
+      } else if (slide.type === 'video-gallery' && slide.videos?.length) {
+        createSceneGallery(slide, card);
       } else if (slide.type === 'video' && slide.src) {
         card.append(createVideo(slide, true));
       } else {
@@ -366,20 +477,23 @@
     let active = -1, height = 300, anchor = 0, gap = 32, offsets = [], widths = [], scheduled = 0, suppressClick = false, dragging = false;
     let inView = false;
     const manuallyPaused = new WeakSet(), automaticallyPaused = new WeakSet();
-    const videos = cards.map(card => card.querySelector('video'));
+    const videos = cards.flatMap((card, index) => [...card.querySelectorAll('video')].map(video => ({ video, index })));
     function syncPlayback() {
-      videos.forEach((video, index) => {
-        if (!video) return;
-        const shouldPlay = !container.hidden && inView && index === active && !detailDialog.open && !document.hidden && !reducedMotion.matches && !manuallyPaused.has(video);
+      videos.forEach(({ video, index }) => {
+        const selectedScene = !cards[index].classList.contains('scene-gallery') || video.dataset.sceneIndex === cards[index].dataset.sceneIndex;
+        const shouldPlay = selectedScene && !container.hidden && inView && index === active && !detailDialog.open && !document.hidden && !reducedMotion.matches && !manuallyPaused.has(video);
         if (shouldPlay && video.paused) video.play().catch(() => {});
         if (!shouldPlay && !video.paused) { automaticallyPaused.add(video); video.pause(); }
       });
     }
-    videos.forEach(video => {
-      if (!video) return;
+    videos.forEach(({ video }) => {
       video.addEventListener('pause', () => { if (automaticallyPaused.has(video)) automaticallyPaused.delete(video); else manuallyPaused.add(video); });
       video.addEventListener('play', () => manuallyPaused.delete(video));
     });
+    cards.forEach((card, index) => card.addEventListener('scene-change', () => {
+      if (index !== active) goTo(index);
+      syncPlayback();
+    }));
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     function render() {
       scheduled = 0;
@@ -414,7 +528,10 @@
       });
       if (nearest !== active) {
         active = nearest;
-        cards.forEach((card, index) => { if (project.slides[index].detail) card.tabIndex = index === active ? 0 : -1; });
+        cards.forEach((card, index) => {
+          if (project.slides[index].detail) card.tabIndex = index === active ? 0 : -1;
+          card.querySelectorAll('.scene-gallery-nav').forEach(button => { button.tabIndex = index === active ? 0 : -1; });
+        });
         [...dots.children].forEach((dot, index) => { dot.setAttribute('aria-selected', String(index === active)); dot.tabIndex = index === active ? 0 : -1; });
         status.textContent = `${project.name}, ${active + 1} of ${slides.length}: ${project.slides[active].label}`;
         syncPlayback();
