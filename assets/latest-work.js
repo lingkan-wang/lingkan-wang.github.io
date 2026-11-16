@@ -81,7 +81,7 @@
         selectCard(index);
         openDetail({
           type: item.video ? 'video' : item.embed ? 'embed' : 'image', src: item.video || item.embed || playgroundImage(item), poster: item.poster, label: item.title, aspectRatio: item.aspectRatio || 4 / 3, mediaAspectRatio: item.mediaAspectRatio, presentation: item.presentation,
-          detail: { title: item.title, description: item.description, href: item.href, compact: Boolean(item.embed), tags: item.tags, linkLabel: item.embed ? 'Try this interaction' : 'View case study', ...item.detail }
+          detail: item.id === 'varsity' && item.detail ? { ...item.detail, description: item.detail.description || item.description, compact: false } : { title: item.title, description: item.description, href: item.href, compact: true, linkLabel: item.embed ? 'Open demo' : 'View project' }
         }, card);
       });
       scene.append(card); playgroundCards.push(card);
@@ -174,8 +174,9 @@
     return figure;
   }
   function createOverview(slide, loading = 'eager') {
-    if (slide.presentation === 'capture-overview') {
+    if (slide.presentation === 'capture-overview' || slide.presentation === 'masii-project-overview') {
       const overview = document.createElement('div'); overview.className = 'capture-overview';
+      if (slide.presentation === 'masii-project-overview') overview.classList.add('masii-project-overview');
       slide.screens.forEach(screen => {
         const image = document.createElement('img'); image.src = screen.src; image.alt = screen.alt; image.loading = loading; image.draggable = false;
         overview.append(createIPhone(image, 'capture-overview-phone'));
@@ -281,6 +282,17 @@
       detailDialog.classList.add('is-closing'); detailCloseTimer = setTimeout(() => detailDialog.close(), 180);
     } else detailDialog.close();
   }
+  function openRelatedDetail(target, project) {
+    const index = project.slides.indexOf(target);
+    const frame = document.getElementById(`${project.id}-slide-${index + 1}`);
+    const opener = frame?.querySelector('.latest-card') || detailOpener;
+    detailDialog.addEventListener('close', () => {
+      const article = frame?.closest('.latest-project');
+      article?.querySelectorAll('.latest-dot')[index]?.click();
+      openDetail(target, opener);
+    }, { once: true });
+    detailDialog.close();
+  }
   function openDetail(slide, opener) {
     if (!slide.detail || detailDialog.open) return;
     detailDialog.classList.toggle('is-playground-detail', Boolean(slide.detail.compact)); detailDialog.classList.remove('is-closing');
@@ -361,6 +373,23 @@
         section.items.forEach(text => { const item = document.createElement('li'); item.textContent = text; list.append(item); });
         block.append(list);
       }
+      if (section.cardLinks?.length) {
+        const project = window.PORTFOLIO_SHOWCASE.latest.find(project => project.slides.includes(slide));
+        const list = document.createElement('ul'); list.className = 'latest-detail-list latest-detail-card-links';
+        section.cardLinks.forEach(link => {
+          const target = project?.slides.find(candidate => candidate.label === link.slide);
+          if (!target?.detail) return;
+          const item = document.createElement('li');
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'latest-detail-card-link';
+          button.setAttribute('aria-label', `View ${target.label}`);
+          const name = document.createElement('span'); name.className = 'latest-detail-card-link-name'; name.textContent = target.label;
+          button.append(name);
+          if (link.description) button.append(document.createTextNode(` — ${link.description}`));
+          button.addEventListener('click', () => openRelatedDetail(target, project));
+          item.append(button); list.append(item);
+        });
+        block.append(list);
+      }
       if (section.quotes?.length) {
         const quotes = document.createElement('div'); quotes.className = 'latest-detail-quotes';
         section.quotes.forEach(quote => {
@@ -374,7 +403,7 @@
         block.append(quotes);
       }
       if (section.panels?.length) {
-        const panels = document.createElement('div'); panels.className = 'latest-detail-panels';
+        const panels = document.createElement('div'); panels.className = 'latest-detail-panels'; panels.dataset.count = String(section.panels.length);
         section.panels.forEach(panel => {
           const item = document.createElement('div');
           const title = document.createElement('h4'); title.textContent = panel.title;
@@ -391,7 +420,7 @@
         block.append(figure);
       }
       if (section.gallery?.images?.length) {
-        const gallery = document.createElement('figure'); gallery.className = 'latest-detail-gallery';
+        const gallery = document.createElement('figure'); gallery.className = 'latest-detail-gallery'; if (section.gallery.layout === 'documents') gallery.classList.add('is-document-gallery');
         const images = document.createElement('div'); images.className = 'latest-detail-gallery-images';
         section.gallery.images.forEach(item => { const image = document.createElement('img'); image.src = item.src; image.alt = item.alt; image.loading = 'lazy'; images.append(image); });
         gallery.append(images);

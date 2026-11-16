@@ -3,7 +3,7 @@ window.PORTFOLIO_SHOWCASE = {
     {
       "id": "safeworld",
       "name": "Safeworld",
-      "discipline": "Simulation & iOS Product Design",
+      "discipline": "Simulation & Product Design",
       "description": "Tools for capturing human motion and testing robots in realistic scenes.",
       "slides": [
         {
@@ -11,7 +11,7 @@ window.PORTFOLIO_SHOWCASE = {
           "featureGroup": "motion-capture",
           "presentation": "capture-overview",
           "aspectRatio": 1.7777777777777777,
-          "label": "App Overview",
+          "label": "Human Motion Capture App",
           "screens": [
             {
               "src": "/assets/safeworld/mocap/facing.jpg?v=806387b9c099",
@@ -143,6 +143,20 @@ window.PORTFOLIO_SHOWCASE = {
               "src": "/assets/safeworld/home-living.mp4",
               "poster": "/assets/safeworld/home-living-poster.jpg",
               "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Warehouse — Isaac Sim",
+              "type": "video",
+              "src": "/assets/safeworld/warehouse-isaac-sim.mp4?v=67f6906b2d24",
+              "poster": "/assets/safeworld/warehouse-isaac-sim-poster.jpg?v=5ae0ae78ea8c",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Gritt — Solar Installation",
+              "type": "video",
+              "src": "/assets/safeworld/gritt-solar-installation.mp4?v=0533c40fc9f8",
+              "poster": "/assets/safeworld/gritt-solar-installation-poster.jpg?v=f87aa2cef6cc",
+              "aspectRatio": 1.7777777777777777
             }
           ]
         }
@@ -154,7 +168,84 @@ window.PORTFOLIO_SHOWCASE = {
       "name": "Masii",
       "discipline": "App Experience and Design Systems",
       "description": "A daily giving app connecting small actions, rewards and personal impact.",
+      "sequential": true,
       "slides": [
+        {
+          "label": "Overview",
+          "type": "overview",
+          "presentation": "masii-project-overview",
+          "aspectRatio": 1.7777777777777777,
+          "screens": [
+            {
+              "src": "/assets/masii/overview-home.png",
+              "alt": "Home brings together the next daily action, MAS balance and rewards."
+            },
+            {
+              "src": "/assets/masii/overview-chat.png",
+              "alt": "Chat lets members record a good deed with a message and photo."
+            },
+            {
+              "src": "/assets/masii/overview-prize.png",
+              "alt": "A reward detail screen explains the prize and how to participate."
+            },
+            {
+              "src": "/assets/masii/overview-goodprint.png",
+              "alt": "GoodPrint breaks giving down by cause and connects it to contribution records."
+            }
+          ],
+          "detail": {
+            "title": "Make giving part of everyday life.",
+            "description": "Masii helps members build a daily giving habit: complete small acts of kindness, earn MAS points, and see the causes their membership supports.",
+            "facts": [
+              {
+                "label": "Role",
+                "values": [
+                  "Product Builder"
+                ]
+              },
+              {
+                "label": "Timeline",
+                "values": [
+                  "30 days · 2026"
+                ]
+              },
+              {
+                "label": "Skills",
+                "values": [
+                  "Product Design",
+                  "Design Systems",
+                  "Prototyping"
+                ]
+              },
+              {
+                "label": "Tools",
+                "values": [
+                  "Figma",
+                  "Claude Code",
+                  "Midjourney"
+                ]
+              }
+            ],
+            "sections": [
+              {
+                "title": "The challenge",
+                "body": "The monthly membership model was already defined. My task was to make the app useful beyond the payment: give members a clear daily action, a reason to come back and a way to see the good they support."
+              },
+              {
+                "title": "My role",
+                "body": "I translated the product PRD into the app’s information architecture, user flows and design system. I designed and prototyped onboarding and the main product tabs, including loading, empty, error and success states."
+              },
+              {
+                "title": "How I approached it",
+                "body": "I started with the product brief and a review of charity, prize and social apps. I used those findings to keep the next action clear, explain rewards and costs, and make giving records easy to follow."
+              },
+              {
+                "title": "What I delivered",
+                "body": "An interactive prototype and reusable design system, covering roughly 150 screens across onboarding and five main tabs. The next four cards show the selected Alpha Launch journeys: daily actions, joining, rewards and giving records."
+              }
+            ]
+          }
+        },
         {
           "label": "Daily Moves",
           "type": "video",
@@ -164,16 +255,10 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Daily Moves",
             "description": "From choosing a mission to recording a good deed and seeing the MAS it earns.",
-            "steps": [
-              "Choose a mission",
-              "Record in Chat",
-              "Share a photo",
-              "Complete and earn MAS"
-            ],
             "sections": [
               {
                 "title": "The challenge",
-                "body": "Good intentions still need a clear next step—and a simple way to record what happened."
+                "body": "People need guidance to turn good intentions into concrete actions that help others, and motivation to keep spreading kindness."
               },
               {
                 "title": "The design decision",
@@ -195,12 +280,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Choose Your Good",
             "description": "Make joining feel personal before asking members to choose a plan.",
-            "steps": [
-              "Choose causes",
-              "Compare plans",
-              "Join",
-              "Enter Home"
-            ],
             "sections": [
               {
                 "title": "The challenge",
@@ -226,12 +305,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Drops & Rewards",
             "description": "Give earned MAS a clear next use through extra Drop entries.",
-            "steps": [
-              "View a reward",
-              "Choose MAS",
-              "Adjust entries",
-              "Confirm the boost"
-            ],
             "sections": [
               {
                 "title": "The challenge",
@@ -257,12 +330,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Visible Impact",
             "description": "Follow a giving total back to the causes and records behind it.",
-            "steps": [
-              "Open GoodPrint",
-              "See the breakdown",
-              "Explore a cause",
-              "Review the records"
-            ],
             "sections": [
               {
                 "title": "The challenge",
@@ -334,17 +401,7 @@ window.PORTFOLIO_SHOWCASE = {
             ],
             "sections": [
               {
-                "title": "What I owned",
-                "body": "I led the app design from research findings through to launch.",
-                "items": [
-                  "Set success measures and launch requirements with five teams.",
-                  "Turned usability findings into a first-release scope, prioritized flows and acceptance checks.",
-                  "Worked with robotics, ML and engineering so the controls, warnings and AI Hosting flow matched what the robot could reliably do."
-                ]
-              },
-              {
                 "title": "What users struggled with",
-                "body": "I combined complaints from TikTok and shopping platforms, App Store reviews, and interviews with pet owners and first-time users. Three problems kept coming up.",
                 "panels": [
                   {
                     "title": "Too much setup",
@@ -400,7 +457,6 @@ window.PORTFOLIO_SHOWCASE = {
               },
               {
                 "title": "After launch",
-                "body": "Feedback shifted from “too complex” to “feels smart.” The changes showed up in three parts of the experience.",
                 "panels": [
                   {
                     "title": "A simpler first clean",
@@ -419,10 +475,31 @@ window.PORTFOLIO_SHOWCASE = {
               {
                 "title": "Explore the shipped flows",
                 "body": "The next cards show how those decisions work in the product.",
-                "items": [
-                  "Auto Mapping and AI Hosting: set up the home, start cleaning and review the result.",
-                  "Pet Mode: enable avoidance and understand the trade-off.",
-                  "YIKO Voice, Custom Cleaning and Scheduling: control cleaning by voice, room or routine."
+                "cardLinks": [
+                  {
+                    "slide": "AI Auto Mapping",
+                    "description": "Create and review the home map."
+                  },
+                  {
+                    "slide": "AI Hosting Mode",
+                    "description": "Let the robot choose routine cleaning settings."
+                  },
+                  {
+                    "slide": "Pet Mode",
+                    "description": "Turn on pet-waste avoidance."
+                  },
+                  {
+                    "slide": "YIKO Voice",
+                    "description": "Start and adjust cleaning by voice."
+                  },
+                  {
+                    "slide": "Guided Custom Cleaning",
+                    "description": "Set cleaning preferences for each room."
+                  },
+                  {
+                    "slide": "Smart Scheduling Across Modes",
+                    "description": "Schedule cleaning tasks across maps and modes."
+                  }
                 ]
               }
             ]
@@ -437,12 +514,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "AI Auto Mapping",
             "description": "Watch the map take shape as the robot explores, then name the completed floor.",
-            "steps": [
-              "Start mapping",
-              "Scan the home",
-              "Review the rooms",
-              "Name the floor"
-            ],
             "sections": [
               {
                 "title": "The problem",
@@ -476,12 +547,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "AI Hosting Mode",
             "description": "Turn on AI, follow the clean, and see which rooms needed more attention.",
-            "steps": [
-              "Enable AI",
-              "Confirm",
-              "Follow the clean",
-              "Compare map views"
-            ],
             "sections": [
               {
                 "title": "The problem",
@@ -516,12 +581,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Pet Mode",
             "description": "Make pet safety a visible choice, including the trade-off behind it.",
-            "steps": [
-              "Set up for pets",
-              "Enable detection",
-              "Review the trade-off",
-              "Confirm avoidance"
-            ],
             "sections": [
               {
                 "title": "The problem",
@@ -560,12 +619,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "YIKO Voice",
             "description": "Keep voice control, language, history and feedback in one place.",
-            "steps": [
-              "Open YIKO",
-              "Review settings",
-              "Choose a language",
-              "Send feedback"
-            ],
             "sections": [
               {
                 "title": "The problem",
@@ -591,12 +644,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Guided Custom Cleaning",
             "description": "Set cleaning preferences room by room.",
-            "steps": [
-              "Choose a room",
-              "Adjust mode and power",
-              "Set another room",
-              "Save the routine"
-            ],
             "sections": [
               {
                 "title": "The problem",
@@ -622,12 +669,6 @@ window.PORTFOLIO_SHOWCASE = {
           "detail": {
             "title": "Smart Scheduling Across Modes",
             "description": "Set a time, choose the task and reuse the routine.",
-            "steps": [
-              "Choose a time",
-              "Set repeat days",
-              "Choose the mode",
-              "Save the routine"
-            ],
             "sections": [
               {
                 "title": "The problem",
@@ -653,10 +694,158 @@ window.PORTFOLIO_SHOWCASE = {
       "title": "Varsity Tutors",
       "category": "Product design",
       "year": "2025",
-      "image": "/assets/varsity.png",
-      "darkImage": "/assets/varsity-dark.png",
-      "href": "/work/varsity-tutors-parent-dashboard/",
-      "description": "A parent dashboard for understanding tutoring progress."
+      "image": "/assets/playground/varsity-poster.jpg?v=3dca0f25b3fb",
+      "href": "/varsity-dashboard/",
+      "description": "See what a child learned, find skills that need support, and choose what to practice next.",
+      "poster": "/assets/playground/varsity-poster.jpg?v=3dca0f25b3fb",
+      "video": "/assets/playground/varsity-loop.mp4?v=67bd406a85a1",
+      "presentation": "inset-web",
+      "aspectRatio": 1.3333333333333333,
+      "mediaAspectRatio": 1.40625,
+      "embed": "/varsity-dashboard/",
+      "detail": {
+        "title": "Varsity Tutors — A clearer view of learning",
+        "description": "Help parents see what their child learned, understand where they need support, and choose what to practice next.",
+        "href": "/varsity-dashboard/",
+        "linkLabel": "Open the interactive dashboard",
+        "facts": [
+          {
+            "label": "My role",
+            "values": [
+              "Product Builder",
+              "Research synthesis · Data strategy · UX/UI · Testing"
+            ]
+          },
+          {
+            "label": "Team",
+            "values": [
+              "CMU MSLE Capstone",
+              "With Varsity Tutors"
+            ]
+          },
+          {
+            "label": "Timeline",
+            "values": [
+              "8 weeks · 2025"
+            ]
+          },
+          {
+            "label": "Tools",
+            "values": [
+              "Figma · FigJam"
+            ]
+          }
+        ],
+        "sections": [
+          {
+            "title": "The problem: parents could not see the learning",
+            "body": "After a tutoring session, parents received a long transcript. It showed the conversation, but did not explain which skills their child understood or where they were stuck. That made it hard to judge whether tutoring was helping, or decide how to help at home. For a subscription service, that uncertainty also affects whether parents choose to renew.",
+            "image": {
+              "src": "/work/varsity/old-transcripts.png",
+              "alt": "The original unstructured session transcripts provided to parents",
+              "caption": "Before: parents had to piece together progress from a raw transcript."
+            }
+          },
+          {
+            "title": "Start with the questions parents already ask",
+            "body": "We reviewed learning-science research, interviewed Varsity Tutors experts, surveyed 104 parents, and held parent interviews. I helped synthesize the findings and defined how transcript evidence could become skills, mastery levels, and useful feedback.",
+            "panels": [
+              {
+                "title": "Did my child learn?",
+                "body": "Show what was practiced and understood, rather than only attendance or grades."
+              },
+              {
+                "title": "Were they engaged?",
+                "body": "Make focused learning time visible and explain what the measure means."
+              },
+              {
+                "title": "What can I do next?",
+                "body": "Connect the report to a worked example, a practice sheet, or a conversation at home."
+              }
+            ],
+            "image": {
+              "src": "/work/varsity/journey-blueprint.png",
+              "alt": "Parent journey mapping from finding tutoring to deciding whether to renew",
+              "caption": "The largest information gap appeared during and after sessions."
+            }
+          },
+          {
+            "title": "The trade-offs",
+            "body": "We considered several ways to help families. These choices kept the first version focused and its feedback easier to trust.",
+            "panels": [
+              {
+                "title": "Improve visibility before rebuilding tutoring",
+                "body": "Standardizing every tutor’s process required deeper changes to workflows and systems. We focused on the parent experience so families could understand the value of sessions sooner."
+              },
+              {
+                "title": "Organize around questions, not research categories",
+                "body": "The first layout gave each research question its own section. Parents still had to assemble an answer. We regrouped the information around progress and engagement."
+              },
+              {
+                "title": "Remove an unreliable emotion check-in",
+                "body": "Parents wanted to know how their child felt, but some doubted that children would answer a self-report honestly. We removed it rather than present an uncertain signal as fact."
+              },
+              {
+                "title": "Use readable mastery levels",
+                "body": "A precise score was hard to interpret. Mastered, Familiar, and Need Support give parents a clearer starting point, with accuracy and practice count available as evidence."
+              }
+            ]
+          },
+          {
+            "title": "Testing changed the structure",
+            "body": "We tested the first MVP with four parents of children in grades 5–8 using think-aloud sessions. They struggled to find a starting point, found some labels too technical, and still did not know what to do next. I used that feedback to revise the structure and the path from information to action.",
+            "gallery": {
+              "layout": "documents",
+              "images": [
+                {
+                  "src": "/work/varsity/explore-before.png",
+                  "alt": "Earlier dashboard information structure explored during the project"
+                },
+                {
+                  "src": "/work/varsity/explore-after.png",
+                  "alt": "Revised dashboard structure with clearer progress and support entry points"
+                }
+              ],
+              "caption": "We compared several layouts before settling on the final direction."
+            }
+          },
+          {
+            "title": "Iteration 1 — guide the first click",
+            "body": "Earlier homepages packed in more data. The revised homepage gives parents a clear choice: review the latest session or check progress across the subject. Schedule and learning history remain nearby.",
+            "image": {
+              "src": "/work/varsity/homepage-final.png",
+              "alt": "Final homepage with session overview and skill breakdown entry points",
+              "caption": "Home: choose a question before looking at the details."
+            }
+          },
+          {
+            "title": "Iteration 2 — connect each skill to an example and a next step",
+            "body": "The session report starts with three measures and short explanations. Parents switch between skills to improve and skills mastered, then choose a skill to see a matching example. The growth chart adds context across sessions; the at-home cards turn that information into something parents can do.",
+            "image": {
+              "src": "/work/varsity/so-skills.png",
+              "alt": "Session skill tabs with a selected skill and its worked example",
+              "caption": "A skill name and its example stay together, so parents can understand what the label means."
+            }
+          },
+          {
+            "title": "Iteration 3 — show the evidence behind a label",
+            "body": "The skill table combines mastery, domain, and keyword filters so parents can find a specific area quickly. Each skill shows accuracy and practice count. In the interactive version, opening a row reveals the evidence and a link back to the relevant session.",
+            "image": {
+              "src": "/work/varsity/sb-table.png",
+              "alt": "Filterable skill table with correctness rate and practice count",
+              "caption": "Skill Breakdown: find an area that needs support and check the numbers behind it."
+            }
+          },
+          {
+            "title": "What this prototype demonstrates",
+            "body": "The demo connects Home, Session Overview, and Skill Breakdown. Hover over a chart bar to compare Alex with the platform average, switch skill tabs, open practice materials, or filter the skill table. The frontend uses illustrative data to demonstrate these interactions."
+          },
+          {
+            "title": "What still needs validation",
+            "body": "The small testing group helped us improve clarity, but it was younger than the original grades 10–12 audience. Further testing with Varsity families and human review of AI-generated feedback would be needed before measuring whether the dashboard improves long-term engagement or renewal."
+          }
+        ]
+      }
     },
     {
       "id": "bumble",
@@ -683,7 +872,7 @@ window.PORTFOLIO_SHOWCASE = {
         "Live streaming",
         "Data analytics"
       ],
-      "description": "Help guild managers understand creator performance, spot declining activity and plan a check-in while there is still time to help.",
+      "description": "A dashboard for guild managers to track creator performance and follow up on declining activity.",
       "detail": {
         "title": "Kwai Guild Dashboard",
         "linkLabel": "Open the interactive dashboard",
@@ -837,7 +1026,7 @@ window.PORTFOLIO_SHOWCASE = {
         "Interior design",
         "Web app"
       ],
-      "description": "Start with an unfinished room, generate kitchen concepts, refine one area and save the design.",
+      "description": "Turn an unfinished room into a kitchen design, then refine and save it.",
       "detail": {
         "title": "Taimer.ai — from an unfinished room to a design concept",
         "linkLabel": "Try the interactive workspace",
@@ -939,7 +1128,7 @@ window.PORTFOLIO_SHOWCASE = {
         "Motion",
         "Gesture"
       ],
-      "description": "Photos travel between two people along a live curve. Drag an avatar to reshape the path, or hover a photo to pause it before it arrives."
+      "description": "Drag an avatar to reshape the path as photos move between two people."
     },
     {
       "id": "signature",
@@ -956,7 +1145,7 @@ window.PORTFOLIO_SHOWCASE = {
         "Forms",
         "Feedback"
       ],
-      "description": "Sign without leaving the claim card. The pad opens in place, replays the signature during verification, then confirms the claim."
+      "description": "Sign inside the card, verify the signature and confirm the claim."
     },
     {
       "id": "journey",
@@ -973,7 +1162,7 @@ window.PORTFOLIO_SHOWCASE = {
         "Maps",
         "WebGL"
       ],
-      "description": "Move between a flat map and a rotating globe. Routes connect each stop, and selecting a pin reveals the story behind that place."
+      "description": "Explore places and their stories on a map or a rotating globe."
     },
     {
       "id": "toast",
@@ -990,7 +1179,7 @@ window.PORTFOLIO_SHOWCASE = {
         "Feedback",
         "Gesture"
       ],
-      "description": "Notifications stack quietly, expand on hover and swipe away. Each message gives quick feedback while keeping the rest of the screen clear."
+      "description": "Stack, expand and dismiss notifications with hover and swipe gestures."
     }
   ]
 };

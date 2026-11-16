@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#33117c">
+  <title>Parent Dashboard · Varsity Tutors</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="styles.css?v=77e4513368c0">
+  <script src="data.js?v=6516d3b42715" defer></script>
+  <script src="app.js?v=a9bf5dcd8502" defer></script>
+  <script src="film.js?v=8dc15bd3a8e0" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="app-header">
+    <a href="#home" class="brand" aria-label="Varsity Tutors home" data-route="home"><span class="brand-art" aria-hidden="true"></span></a>
+    <nav aria-label="Main navigation" class="main-nav">
+      <a href="#home" data-route="home" aria-current="page">Home</a>
+      <a href="#session" data-route="session">Session Overview</a>
+      <a href="#skills" data-route="skills">Skill Breakdown</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
+    </nav>
+    <div class="header-actions">
+      <button class="header-icon bell" type="button" aria-label="Notifications" aria-expanded="false" data-action="notifications"><span aria-hidden="true"></span><span class="notification-dot"></span></button>
+      <button class="header-icon gear" type="button" aria-label="Dashboard settings" data-action="settings"><span aria-hidden="true"></span></button>
+      <button class="subject-button" type="button" aria-haspopup="dialog" data-action="subject">Switch Subject</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="notifications" class="notifications popover" hidden></div>
+  <dialog class="app-dialog" aria-labelledby="dialog-title"><div class="dialog-body"></div></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div class="demo-cursor" aria-hidden="true" hidden><span></span></div>
+</body>
+</html>
