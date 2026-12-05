@@ -159,6 +159,44 @@ window.PORTFOLIO_SHOWCASE = {
               "aspectRatio": 1.7777777777777777
             }
           ]
+        },
+        {
+          "type": "video-gallery",
+          "featureGroup": "simulation-scenarios",
+          "label": "Standards-aligned Simulations",
+          "itemLabel": "simulation",
+          "showSceneLabel": true,
+          "aspectRatio": 1.7777777777777777,
+          "videos": [
+            {
+              "label": "Ladder Passage · Straight",
+              "type": "video",
+              "src": "/assets/safeworld/scenarios/ladder-straight.mp4",
+              "poster": "/assets/safeworld/scenarios/ladder-straight-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Ladder Passage · Left Turn",
+              "type": "video",
+              "src": "/assets/safeworld/scenarios/ladder-left-turn.mp4",
+              "poster": "/assets/safeworld/scenarios/ladder-left-turn-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Emergency Egress · Pass",
+              "type": "video",
+              "src": "/assets/safeworld/scenarios/emergency-egress-pass.mp4",
+              "poster": "/assets/safeworld/scenarios/emergency-egress-pass-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            },
+            {
+              "label": "Emergency Egress · Collision Failure",
+              "type": "video",
+              "src": "/assets/safeworld/scenarios/emergency-egress-fail.mp4",
+              "poster": "/assets/safeworld/scenarios/emergency-egress-fail-poster.jpg",
+              "aspectRatio": 1.7777777777777777
+            }
+          ]
         }
       ],
       "sequential": true

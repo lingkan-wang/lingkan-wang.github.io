@@ -197,7 +197,7 @@
     card.classList.add('scene-gallery');
     card.dataset.sceneIndex = '0';
     card.setAttribute('role', 'group');
-    card.setAttribute('aria-label', 'SafeWorld sim-ready scenes');
+    card.setAttribute('aria-label', slide.label);
     const media = scenes.map((scene, index) => {
       const video = createVideo(scene, true);
       video.dataset.sceneIndex = String(index);
@@ -236,7 +236,7 @@
     [-1, 1].forEach(direction => {
       const button = document.createElement('button'); button.type = 'button';
       button.className = `scene-gallery-nav ${direction < 0 ? 'is-previous' : 'is-next'}`;
-      button.setAttribute('aria-label', direction < 0 ? 'Previous 3D scene' : 'Next 3D scene');
+      button.setAttribute('aria-label', `${direction < 0 ? 'Previous' : 'Next'} ${slide.itemLabel || '3D scene'}`);
       button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction < 0 ? 'M15 5 8 12 15 19' : 'M9 5 16 12 9 19'}"/></svg>`;
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => { event.stopPropagation(); select(selected + direction, event.detail === 0); });
@@ -497,6 +497,10 @@
       }
       const feature = document.createElement('span'); feature.className = 'latest-card-tags'; feature.setAttribute('aria-hidden', 'true');
       const tag = document.createElement('span'); tag.textContent = slide.label || slide.title; feature.append(tag); card.append(feature);
+      if (slide.showSceneLabel && slide.videos?.length) {
+        const updateSceneLabel = () => { tag.textContent = slide.videos[Number(card.dataset.sceneIndex)].label; };
+        card.addEventListener('scene-change', updateSceneLabel); updateSceneLabel();
+      }
       frame.append(card); track.append(frame); cards.push(card); return frame;
     });
     reel.append(track);
