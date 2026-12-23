@@ -421,6 +421,54 @@
     .stk-qr { transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.34, 1.4, 0.44, 1); }
   }
 
+  /* Rotate just the app icons so the profile cards stay upright, even after dragging. */
+  .stk-profile {
+    --paper: #fff;
+    --link: #0a66c2;
+    display: block; border-radius: 13px; cursor: pointer;
+    color: var(--text-primary); text-decoration: none; outline-offset: 5px;
+  }
+  [data-theme="dark"] .stk-profile { --paper: var(--grey-900); --link: #85bfff; }
+  .profile-icon {
+    display: grid; place-items: center;
+    width: 56px; height: 56px; border-radius: 13px;
+    background: #fff; transform: rotate(var(--tilt));
+    box-shadow: 0 4px 20px rgba(0,0,0,.18), inset 0 0 0 1px rgba(0,0,0,.04);
+  }
+  .stk-linkedin .profile-icon { background: linear-gradient(#1680de, #075bb0); }
+  .profile-preview {
+    position: absolute; bottom: 100%; left: 50%; padding-bottom: 12px;
+    width: min(254px, 100vw - 24px);
+    transform: translateX(calc(-50% + var(--shift, 0px)));
+    visibility: hidden; pointer-events: none;
+  }
+  .profile-preview.below { bottom: auto; top: 100%; padding: 12px 0 0; }
+  .profile-card {
+    display: block; overflow: hidden; border-radius: 14px;
+    background: var(--paper); padding: 0 16px 15px;
+    box-shadow: 0 0 0 1px var(--border-muted), 0 3px 8px rgba(0,0,0,.08), 0 14px 36px rgba(0,0,0,.16);
+    font-size: 13px; line-height: 19px;
+    opacity: 0; transform: scale(.9); transform-origin: 50% 100%;
+  }
+  .below .profile-card { transform-origin: 50% 0; }
+  .profile-cover { display: block; margin-left: -16px; width: calc(100% + 32px); height: 64px; object-fit: cover; object-position: center 44%; }
+  .stk-scholar .profile-cover { object-position: center 58%; }
+  .profile-avatar {
+    display: block; position: relative; margin: -30px 0 6px -3px;
+    width: 60px; height: 60px; object-fit: cover; border: 3px solid var(--paper); border-radius: 50%;
+  }
+  .profile-source { float: right; margin-top: 8px; color: var(--link); font-size: 12px; font-weight: 500; }
+  .profile-card strong { display: block; margin-bottom: 2px; font-size: 17px; font-weight: 600; line-height: 22px; }
+  .profile-detail { display: block; color: var(--text-secondary); font-size: 12px; }
+  .stk-profile.previewing .profile-preview { visibility: visible; pointer-events: auto; }
+  .stk-profile.previewing .profile-card { opacity: 1; transform: scale(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .profile-icon { transition: transform .25s var(--ease-out); }
+    .stk-profile.previewing .profile-icon { transform: translateY(-2px) rotate(0deg) scale(1.04); }
+    .profile-preview { transition: visibility 0s .16s; }
+    .stk-profile.previewing .profile-preview { transition-delay: 0s; }
+    .profile-card { transition: opacity .16s, transform .24s cubic-bezier(.34,1.4,.44,1); }
+  }
 
   /* awards folder sticker (30ua-style translucent folder + floating trophies) + jib-style overlay gallery */
   .stk-aw { position: relative; width: 172px; height: 130px; }
@@ -591,7 +639,10 @@
     /* 138px photo can't fit four labeled segments: tighten to keep the pill inside */
     .stk-tabs { bottom: 5px; padding: 2px; gap: 0; }
     .stk-tabs button { font-size: 8px; padding: 3px 5px; }
-    .stk-wechat { left: 68% !important; top: 8% !important; }
+    .stk-linkedin { left: calc(74% - 66px) !important; top: 3% !important; }
+    .stk-wechat { left: calc(74% + 10px) !important; top: 5% !important; }
+    .stk-qr { left: min(50%, calc(26vw - 116px)); }
+    .stk-scholar { left: calc(74% - 36px) !important; top: 15% !important; }
     .stk-dog { left: 12% !important; top: 36% !important; width: 250px; height: 310px; }
     .stk-vibe { left: 26% !important; top: 76% !important; }
     .stk-awards { left: 52% !important; top: 56% !important; }
@@ -774,6 +825,23 @@
             <div class="stk-pp-front"></div>
           </div>
         </div>
+        <a class="stk stk-profile stk-linkedin" style="left:calc(76% - 84px);top:15%;--tilt:-7deg"
+           href="https://www.linkedin.com/in/lingkanwang/" target="_blank" rel="noopener noreferrer" draggable="false"
+           aria-label="Lingkan Wang on LinkedIn (opens in a new tab)">
+          <span class="profile-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4.96v15.5H.5zM8.5 8h4.75v2.12h.07c.66-1.18 2.28-2.42 4.69-2.42 5.02 0 5.95 3.18 5.95 7.3v8.5h-4.96v-7.53c0-1.8-.03-4.1-2.62-4.1-2.62 0-3.02 1.95-3.02 3.97v7.66H8.5z"/></svg>
+          </span>
+          <span class="profile-preview" aria-hidden="true">
+            <span class="profile-card">
+              <img class="profile-cover" src="assets/album/places/1.jpg" alt="" loading="lazy">
+              <span class="profile-source">LinkedIn ↗</span>
+              <img class="profile-avatar" src="about/portrait.jpg" alt="" loading="lazy">
+              <strong>Lingkan Wang</strong>
+              Simulation Designer at SafeWorld
+              <span class="profile-detail">San Jose, California</span>
+            </span>
+          </span>
+        </a>
         <div class="stk stk-wechat" style="left:76%;top:18%;--rot:6deg" role="button" tabindex="0" aria-label="WeChat, hover for QR code">
           <div class="stk-qr" aria-hidden="true">
             <img src="about/wechat-qr.png" alt="" width="128" height="128" draggable="false">
@@ -781,6 +849,28 @@
           </div>
           <div class="stk-card"><img src="about/wechat.png" alt="WeChat" width="56" height="56" draggable="false"></div>
         </div>
+        <a class="stk stk-profile stk-scholar" style="left:calc(76% + 84px);top:17%;--tilt:-5deg"
+           href="https://scholar.google.com/citations?user=Vgp9ekoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" draggable="false"
+           aria-label="Lingkan Wang on Google Scholar (opens in a new tab)">
+          <span class="profile-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 512 512">
+              <path fill="#4285f4" d="M256 411.12 0 202.667 256 0z"/>
+              <path fill="#356ac3" d="m256 411.12 256-208.453L256 0z"/>
+              <circle cx="256" cy="362.667" r="149.333" fill="#a0c3ff"/>
+              <path fill="#76a7fa" d="M121.037 298.667c23.969-50.45 75.393-85.334 134.963-85.334s110.994 34.884 134.963 85.334z"/>
+            </svg>
+          </span>
+          <span class="profile-preview" aria-hidden="true">
+            <span class="profile-card">
+              <img class="profile-cover" src="assets/album/places/7.jpg" alt="" loading="lazy">
+              <span class="profile-source">Google Scholar ↗</span>
+              <img class="profile-avatar" src="about/portrait.jpg" alt="" loading="lazy">
+              <strong>Lingkan Wang</strong>
+              Carnegie Mellon University
+              <span class="profile-detail">Human–Computer Interaction · EdTech</span>
+            </span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -1037,6 +1127,37 @@ var x0=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","
   }
 
   let topZ = 10;
+  let profile = null;
+  function hideProfile() {
+    profile?.classList.remove('previewing');
+    profile = null;
+  }
+  function positionProfile() {
+    if (!profile) return;
+    const card = profile.querySelector('.profile-preview');
+    const icon = profile.getBoundingClientRect();
+    const left = icon.left + (icon.width - card.offsetWidth) / 2;
+    const rightLimit = document.documentElement.clientWidth - card.offsetWidth - 12;
+    card.style.setProperty('--shift', (Math.max(12, Math.min(left, rightLimit)) - left) + 'px');
+    card.classList.toggle('below', icon.top < card.offsetHeight + 12 && innerHeight - icon.bottom > icon.top);
+  }
+  for (const link of board.querySelectorAll('.stk-profile')) {
+    function showProfile() {
+      hideProfile();
+      profile = link;
+      positionProfile();
+      link.style.zIndex = ++topZ;
+      link.classList.add('previewing');
+    }
+    link.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') showProfile(); });
+    link.addEventListener('pointerleave', () => { if (profile === link && !link.matches(':focus-visible')) hideProfile(); });
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) showProfile(); });
+    link.addEventListener('blur', () => { if (profile === link) hideProfile(); });
+  }
+  window.addEventListener('resize', positionProfile);
+  window.addEventListener('scroll', positionProfile, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideProfile(); });
+
   board.addEventListener('dragstart', (e) => e.preventDefault());
   board.addEventListener('pointerover', (e) => {
     const stk = e.target.closest('.stk');
@@ -1056,6 +1177,7 @@ var x0=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","
       const dx = ev.clientX - startX, dy = ev.clientY - startY;
       if (!moved && Math.hypot(dx, dy) > 5) {
         moved = true;
+        if (profile === stk) hideProfile();
         /* capture only once it's really a drag: capturing on pointerdown retargets
            the eventual click to the sticker root, which breaks the album tabs */
         try { stk.setPointerCapture(ev.pointerId); } catch (_) {}
@@ -1097,7 +1219,7 @@ var x0=["BN","BN","BN","BN","BN","BN","BN","BN","BN","S","B","S","WS","B","BN","
   board.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const stk = e.target.closest('.stk');
-    if (!stk) return;
+    if (!stk || stk.matches('a')) return;
     e.preventDefault();
     if (stk.classList.contains('stk-album')) albumAction(stk, e.target);
     if (stk.classList.contains('stk-wechat')) stk.classList.toggle('open');
